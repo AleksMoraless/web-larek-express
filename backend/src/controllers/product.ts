@@ -16,7 +16,7 @@ class ProductController {
       const db = this.client.db();
       const products = db.collection('products');
       const allProducts = await products.find({}).toArray();
-      res.json({
+      return res.status(200).json({
         items: allProducts,
         total: allProducts.length,
       });
