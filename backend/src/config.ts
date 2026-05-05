@@ -1,6 +1,6 @@
 require('dotenv').config();
 
 export const {
-  PORT,
-  DB_ADDRESS,
+  PORT = 3000,
+  DB_ADDRESS = 'mongodb://localhost:27017/weblarek',
 } = process.env;

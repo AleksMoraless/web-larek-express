@@ -4,10 +4,12 @@ import { faker } from '@faker-js/faker';
 import { IProduct } from '../models/productModel';
 import BadRequestError from '../errors/bad-request-error';
 
-export enum PayMethod {
-  Card = 'card',
-  Online = 'online',
-}
+const PayMethod = {
+  Card: 'card',
+  Online: 'online',
+} as const;
+
+export type PayMethod = typeof PayMethod[keyof typeof PayMethod];
 
 export interface IOrder {
   payment: PayMethod;

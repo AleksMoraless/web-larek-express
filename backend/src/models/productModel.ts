@@ -1,12 +1,14 @@
 import mongoose from 'mongoose';
 
-export enum Category {
-  softskill = 'софт-скил',
-  hardskill = 'хард-скил',
-  others = 'другое',
-  extra = 'дополнительное',
-  button = 'кнопка',
+const Category = {
+  softskill: 'софт-скил',
+  hardskill: 'хард-скил',
+  others: 'другое',
+  extra: 'дополнительное',
+  button: 'кнопка',
 }
+
+export type Category = typeof Category[keyof typeof Category];
 
 export interface IImage {
   fileName: string,

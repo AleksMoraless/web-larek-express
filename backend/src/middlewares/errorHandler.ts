@@ -1,21 +1,23 @@
 import { Request, Response } from 'express';
 import NotFoundError from '../errors/not-found-error';
+import ConflictError from '../errors/conflict-error';
+import BadRequestError from '../errors/bad-request-error';
 
 const errorHandler = (error: Error, _: Request, res: Response) => {
-  if (error instanceof Error && error.message.includes('E11000')) {
-    return res.status(409).json({
-      message: 'Дублирование ключа',
+  if (error instanceof ConflictError && error.message.includes('E11000') ) {
+    return res.status(error.statusCode).json({
+      message: error.message,
     });
   }
 
-  if (error.name === 'ValidationError') {
-    return res.status(400).json({
+  if (error instanceof BadRequestError && error.name === 'ValidationError') {
+    return res.status(error.statusCode).json({
       errors: [{ message: error.message }],
     });
   }
 
   if (error instanceof NotFoundError) {
-    return res.status(404).json({
+    return res.status(error.statusCode).json({
       message: error.message,
     });
   }
