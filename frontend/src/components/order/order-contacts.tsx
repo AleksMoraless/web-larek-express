@@ -6,18 +6,30 @@ import Button from '../button/button';
 import { Input } from '../form';
 import Form from '../form/form';
 import useFormWithValidation from '../form/hooks/useFormWithValidation';
-import { ContactsFormValues } from './helpers/types';
+import { ContactsFormValues, PaymentType } from './helpers/types';
 
 import { useActionCreators, useSelector } from '../../services/hooks';
 import { basketActions } from '../../services/slice/basket';
 import { orderActions, orderSelector } from '../../services/slice/order';
 import styles from './order.module.scss';
+import { IOrder } from "@types";
 
 export function OrderContacts() {
 	const location = useLocation();
 	const navigate = useNavigate();
 	const { selectOrderInfo } = orderSelector;
 	const orderPersistData = useSelector(selectOrderInfo);
+	const tempOrder: IOrder =  {
+    "payment": PaymentType.Card,
+    "email": "admin@ya.ru",
+    "phone": "+7999999999",
+    "address": "test",
+    "total": 2200,
+    "items": [
+        "69efd62ea163dcdacaa58207",
+        "69efd62ea163dcdacaa58208",
+    ]
+};
 	const formRef = useRef<HTMLFormElement | null>(null);
 	const { resetBasket } = useActionCreators(basketActions);
 	const { setInfo, createOrder } = useActionCreators(orderActions);
@@ -42,11 +54,12 @@ export function OrderContacts() {
 		e.preventDefault();
 		setInfo(values);
 		// т.к. на момент отправки запроса данные введенные в поля еще не записаны в store, добавляем в запрос их вручную
-		createOrder({ ...orderPersistData, ...values }).unwrap().then(
+		createOrder(tempOrder).unwrap().then(
 			(dataResponse) => {
 				resetBasket();
 				navigate({ pathname: AppRoute.OrderSuccess }, { state: { orderResponse: dataResponse, background: { ...location, pathname: '/', state: null } }, replace: true });
 			});
+		
 	};
 
 	return (
